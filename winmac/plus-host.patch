@@ -1,0 +1,70 @@
+diff --git a/apps/winmac/build.rs b/apps/winmac/build.rs
+index 0d751ddc4a946c521cbaadd54af285c67180d1ec..883d28b3f007b12534448e59ecaa5c5d423f0300 100644
+--- a/apps/winmac/build.rs
++++ b/apps/winmac/build.rs
+@@ -36,6 +36,11 @@ use std::time::SystemTime;
+ 
+ fn main() {
+     println!("cargo:rerun-if-changed=build.rs");
++    if std::env::var("TARGET").as_deref() == Ok("x86_64-pc-windows-gnullvm") {
++        let plus = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target/plus");
++        println!("cargo:rustc-link-search=native={}", plus.display());
++        println!("cargo:rerun-if-changed={}", plus.join("libwmplus-story.dll.a").display());
++    }
+     replacements();
+ }
+ 
+diff --git a/apps/winmac/src/trainer.rs b/apps/winmac/src/trainer.rs
+index 6bbee17c7795509d8f8d3c43738ebdb7b4415953..9594120eddcb69520626949f0351ab97a793ad51 100644
+--- a/apps/winmac/src/trainer.rs
++++ b/apps/winmac/src/trainer.rs
+@@ -17,6 +17,8 @@
+ //! beside `winmac.exe`.
+ 
+ mod npc_switch;
++#[cfg(target_arch = "x86_64")]
++mod story;
+ mod wardrobe;
+ 
+ use std::io::Write as _;
+@@ -376,6 +378,7 @@ fn install_x86_64(base: usize, size: usize) {
+         && insert_outfit_collection_item != 0
+         && finalize_appearance != 0
+         && apply_appearance != 0;
++    story::init(base, size);
+     if BOUND
+         .set(Bound {
+             base,
+@@ -630,6 +633,8 @@ fn tick(bound: &Bound, state: &mut State) {
+     let player = Entity(r[0], r[1]);
+     let exists = player != Entity(0, 0) && bound.int(DOES_ENTITY_EXIST, &[player.0, player.1]) & 0xFF != 0;
+ 
++    #[cfg(target_arch = "x86_64")]
++    story::frame(exists);
+     let god = winmac_hle::trainer::god();
+     if exists && (god != state.god_on || (god && frame - state.god_at >= GOD_EVERY)) {
+         bound.void(SET_ENTITY_INVINCIBLE, &[player.0, player.1, u64::from(god)]);
+diff --git a/tools/macos/repro-native.sh b/tools/macos/repro-native.sh
+index a26099fa9b1ca6d5789719c4b06ef7736e26e943..f348a20d25f21fd9786ba5ed8605589177843e48 100755
+--- a/tools/macos/repro-native.sh
++++ b/tools/macos/repro-native.sh
+@@ -41,6 +41,19 @@ case "${WINMAC_FSR4:-0}" in
+             fsr_dir=metal-fsr4
+             fsr_win=x86_64-windows
+             fsr_unix=x86_64-unix
++            # Local Odyssey presets only. All other configurations retain the stock bridge.
++            case "${WINMAC_ODYSSEY_WINDOW:-}" in
++                1920x1080|2560x1440)
++                    fsr_dir=metal-odyssey-fit
++                    if [ ! -s "$REPO/target/$fsr_dir/$fsr_unix/winmac_metal.so" ] ||
++                       [ ! -s "$REPO/target/$fsr_dir/$fsr_win/winmac_metal.dll" ] ||
++                       fsr_stale "$REPO/target/$fsr_dir/$fsr_win/winmac_metal.dll" "$REPO/target/$fsr_dir/$fsr_unix/winmac_metal.so"; then
++                        echo "Odyssey Fit: обнови модуль вывода или выбери исходный Odyssey 720p." >&2
++                        exit 1
++                    fi
++                    unset WINMAC_METAL_DRAWABLE WINMAC_METAL_ASPECT_16_9 WINMAC_ODYSSEY_ENTER_FULL_SCREEN
++                    ;;
++            esac
+         fi
+         if [ -z "${WINMAC_METAL_DLL:-}" ] && {
+             [ -z "${BRIDGE_DIR:-}" ] ||

@@ -1,0 +1,26 @@
+# Category IDs and model names: https://github.com/oakboat/gta6master/blob/c003f0b8ef4bc71f987f0e8abea27a083e6603df/src/vehicle_catalog.inc (MIT, see VI-Trainer-NOTICES.md).
+0 zorrusso italirsx tempesta vitello furia emerus thrax
+1 buffalo futo elegy paragon schafter3 banshee sultan carbonizzare coquette coquette4 comet7 growler neon
+2 hermes stanier55 coquette2 tulip vamos manana tulip2 cheetah2 infernus2
+3 golfcarthotrod hustler slamvan buccaneer chino yosemite gauntlet5 deviant phoenix impaler6 ruiner gauntlet4 dominator dominator9 montagne
+4 devanity sungrazer lasso penumbraff windsor2 vigero3 sugoi vectre fr36 penumbra drafter dominator7 zion2 cypher
+5 buffalo6 meritlx mambagt dominatorclassic dominatorbuggy transgressor stallion parkland emperor woodland sentinelclassic2 cometretro patriot3 grouse arcturus impaler5 stanier primo vstr schafters schutzen greta bogan chavosxs asterope2 intruder animus tailgater2 jugular wymankitcar pmp700 willard lowline stanierg2
+6 blista2 feroci raiden akane
+7 hellion cavalcade3 xls dorado gresleyxt jubilee mesa granger granger3600lx landstalker2 baller2 baller8 allander toros astron aleutian marshall montagnexl reblagts
+8 declasse500 ganado reclaimerclassic riataclassic picador walton crawler bobcatxl rebel rancher bison4 bison900 dubsta bison bison3800 kamacho yosemite1500 contender caracara4x4 montagnepu reclaimer riata sandking_4dr sandkingxt
+9 bfinjection4 bandito swamp outlaw blazer4 guardiantx2
+10 youga2 journey yougaxl moocher burrito spritz minivan boxville taco vivanite rumpo shifter shuttle speedo
+11 enduro cliffhanger double avarus manchez sanchez carbonrs nimbe sfb1000 alvinov1 esskey lectro pulsebike eboost ragno nightblade2 sovereign107 zombieb fcr
+12 aphid erode scorcher tribike bmx cruiser crusher lombike
+13 airgator blade500 bombora calder dibnah marquis shasa torlan yakuruna clarion kayak dinghy coastguard nepa flatdeck pontoon seacab seashark inflatableflamingo inflatabletowring lurepredator skivvy tao cretacean fortune hemming rhode seaenchantress azure sedna squalo speeder700gt
+14 buzzard maverick polmav swift valkyrie volatus crake dzy200 dzy80 cargobob seasparrow supervolito
+15 jet2 jet duster shamal lazer duster2 mallard mammatus nimbus dodo 216cstreamer
+16 riot ambulance ambulance2 firetruk2
+17 apc rhino ridgway
+18 phantom3 benson stockade biff hauler brigade wastelander mb210 iota mule packer
+19 trotter rentalbus bus2_dmg bus2_frag airbus bus2 coach
+20 digger bison1800 tiptruck verus dump bulldozer rubble blast crane muckspreader
+21 towtruck caddy2 tractor2 mobilityscooter ripley furrowtc2350 airtug forklift caddy sprayer spreader telehandler voyager wheelchair
+22 traileradvert trailerbaggage1 trailerbaggage2 baletrailer trailerboats1 trailerboats2 trailerboats3 trailerboats4 trailerboats5 freighttrailer trailergooseneck graintrailer quadtrailer trailerbox trailercar trailerfood trailerfuel trailergenerator trailerjetfuel trailerlivestock trailermotorbike trailersmall trailersmoker trailertip traileruld1 traileruld2 trailers trailerwyman
+23 airmule train traincar2 freight freightcar freightgrain metromule metrotrain2 tankercar
+24 annihilator jetmax

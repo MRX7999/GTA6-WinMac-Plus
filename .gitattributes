@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.patch -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+trainer/VI-Trainer/** -text linguist-vendored
+save-editor/Catalog.json linguist-generated
+winmac/f4-menu.patch linguist-vendored
